@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive electric light switch by Arun Sunar.">
+  <title>Arun Sunar | Electric Light Switch</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #151515;
+    }
+
+    /* Your photo is the full-screen background. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("assets/arun-photo.webp");
+      background-size: cover;
+      background-position: center;
+      filter: brightness(1);
+      transition: filter 0.6s ease;
+      z-index: -1;
+    }
+
+    body.dark::before { filter: brightness(0.20); }
+
+    .name {
+      position: absolute;
+      top: 32px;
+      left: 0;
+      width: 100%;
+      padding: 0 16px;
+      text-align: center;
+      color: white;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 700;
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    .switch-board {
+      width: 180px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: linear-gradient(145deg, #eee, #cfcfcf);
+      border: 2px solid #aaa;
+      border-radius: 12px;
+      box-shadow: 5px 7px 20px #0006, inset 2px 2px 5px #fff;
+    }
+
+    .switch-area { display: flex; align-items: center; gap: 10px; }
+    .label { color: #555; font-size: 13px; font-weight: 700; }
+
+    .rocker {
+      position: relative;
+      width: 55px;
+      height: 75px;
+      padding: 0;
+      border: 2px solid #999;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #bcbcbc, #f7f7f7, #d1d1d1);
+      box-shadow: 3px 4px 6px #0005, inset 0 0 5px #0002;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+
+    .rocker::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 6px;
+      width: 38px;
+      height: 55px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #fff, #d4d4d4);
+      box-shadow: 1px 2px 4px #0003;
+      transition: transform 0.25s;
+    }
+
+    .rocker.on { transform: perspective(150px) rotateX(8deg); }
+    .rocker.on::before { transform: translateY(-5px); }
+    .rocker.off { transform: perspective(150px) rotateX(-8deg); }
+    .rocker.off::before { transform: translateY(5px); }
+
+    .indicator {
+      position: absolute;
+      z-index: 1;
+      top: 12px;
+      left: 23px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #999;
+    }
+
+    .rocker.on .indicator {
+      background: #20c55e;
+      box-shadow: 0 0 8px #20c55e;
+    }
+
+    .rocker.off .indicator { top: 57px; background: #555; }
+    .rocker:focus-visible { outline: 3px solid #2196f3; outline-offset: 5px; }
+  </style>
+</head>
+<body>
+  <h1 class="name">Arun Sunar</h1>
+
+  <main class="switch-board" aria-label="Electric light switch">
+    <div class="switch-area">
+      <span class="label">OFF</span>
+      <button class="rocker on" id="lightSwitch" type="button"
+              aria-label="Turn light off" aria-pressed="true">
+        <span class="indicator" aria-hidden="true"></span>
+      </button>
+      <span class="label">ON</span>
+    </div>
+  </main>
+
+  <script>
+    const lightSwitch = document.getElementById("lightSwitch");
+    let isOn = true;
+
+    lightSwitch.addEventListener("click", () => {
+      isOn = !isOn;
+      document.body.classList.toggle("dark", !isOn);
+      lightSwitch.classList.toggle("on", isOn);
+      lightSwitch.classList.toggle("off", !isOn);
+      lightSwitch.setAttribute("aria-pressed", String(isOn));
+      lightSwitch.setAttribute("aria-label", isOn ? "Turn light off" : "Turn light on");
+    });
+  </script>
+</body>
+</html>
